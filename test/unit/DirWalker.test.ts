@@ -160,9 +160,9 @@ describe('DirWalker', () => {
       await walker.walk(mockTargetPath, {}, mockFileCallback, mockErrCallback);
 
       expect(consoleDebugSpy).toHaveBeenCalledWith(
-        expect.stringContaining('シンボリックリンクをスキップ')
+        expect.stringContaining('Skipping symbolic link')
       );
-      expect(consoleDebugSpy).toHaveBeenCalledWith(expect.stringContaining('ファイル発見'));
+      expect(consoleDebugSpy).toHaveBeenCalledWith(expect.stringContaining('file: '));
       
       consoleDebugSpy.mockRestore();
     });
@@ -230,7 +230,7 @@ describe('DirWalker', () => {
 
       expect(result).toBe(0);
       expect(consoleErrorSpy).toHaveBeenCalledWith(
-        expect.stringContaining('ディレクトリ読み取りエラー')
+        expect.stringContaining('Error reading directory')
       );
       
       consoleErrorSpy.mockRestore();
